@@ -107,10 +107,17 @@ The models are evaluated using:
 
 ## Team Contributions
 
-Each team member contributes to model development, experimentation, evaluation, documentation, or project integration.
+The project was developed collaboratively by the following five team members:
 
-Individual contributions are documented through GitHub commits.
+| Team Member | Student ID | Contribution |
+|---|---|---|
+| مؤمن أيمن محمد | 931240381 | DistilBERT implementation, fine-tuning, evaluation, project documentation, and README organization |
+| يوسف عمرو سيد حسين | 931260029 | BERT implementation, fine-tuning, and evaluation |
+| مصطفى محمد عبدالحميد | 931240361 | TF-IDF + Logistic Regression baseline implementation and ALBERT fine-tuning |
+| مهند وائل عبدالحميد | 931260157 | RoBERTa implementation, fine-tuning, and evaluation |
+| يوسف أحمد عبدالفتاح | 931260067 | ELECTRA and DeBERTa implementation, fine-tuning, and evaluation |
 
+All team members contributed to result analysis, project discussions, and final project integration.
 ## Project Goal
 
 The main objective is to investigate how different machine learning and transformer architectures perform on banking intent classification and compare their effectiveness using consistent evaluation metrics.
