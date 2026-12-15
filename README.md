@@ -60,6 +60,10 @@ All models were evaluated on the same held-out test set of 3,080 samples.
 
 **Best-performing model:** DistilBERT, with 91.79% test accuracy.
 
+### Accuracy Comparison
+
+![Test Accuracy Comparison](results/accuracy_comparison.png)
+
 For detailed results, see the [`results/`](results/) folder.
 
 ## Repository Contents
