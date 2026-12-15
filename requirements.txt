@@ -1,0 +1,12 @@
+
+torch
+transformers==5.2.0
+datasets
+accelerate
+evaluate
+scikit-learn
+pandas
+numpy
+matplotlib
+seaborn
+sentencepiece==0.2.3
