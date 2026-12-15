@@ -71,7 +71,7 @@ For detailed results, see the [`results/`](results/) folder.
 - `data/`: Dataset information and data preparation documentation.
 - `notebooks/`: Shared data notebook and individual model training notebooks.
 - `models/`: Model checkpoint information and download links.
-- `results/`: Evaluation results and model comparison.
+- [`results/`](results/README.md): Detailed evaluation results, model comparison table, and accuracy visualization.
 - `docs/`: Project documentation.
 - `api/`: API documentation and planned deployment.
 - `frontend/`: Frontend documentation.
