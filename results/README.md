@@ -4,25 +4,18 @@ This folder contains the evaluation results of the project's machine learning mo
 
 - baseline_results.csv: TF-IDF + Logistic Regression baseline metrics.
 
-## Current Model Results
+## Model Comparison
 
-### Baseline: TF-IDF + Logistic Regression
+All metrics below are evaluated on the same test set (3,080 samples).
 
-- Validation Accuracy: 85.61%
-- Validation Precision: 87.15%
-- Validation Recall: 85.61%
-- Validation F1-score: 85.58%
+| Model | Accuracy | Precision | Recall | F1-score |
+|---|---:|---:|---:|---:|
+| TF-IDF + Logistic Regression | 85.29% | 86.53% | 85.29% | 85.18% |
+| DistilBERT | 91.79% | 92.20% | 91.79% | 91.79% |
 
-### DistilBERT
+### Evaluation Notes
 
-- Validation Accuracy: 91.11%
-- Validation Precision: 91.51%
-- Validation Recall: 91.11%
-- Validation F1-score: 91.09%
-
-- Test Accuracy: 91.79%
-- Test Precision: 92.20%
-- Test Recall: 91.79%
-- Test F1-score: 91.79%
-
-**Note:** The baseline and DistilBERT results are currently reported on their respective validation sets. A fair final comparison will use the same test set for all models.
+- Both models were evaluated on the same held-out test set.
+- Precision, Recall, and F1-score use weighted averaging.
+- DistilBERT currently achieves the best test performance.
+- More transformer models will be evaluated using the same data split and evaluation procedure.
