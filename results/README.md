@@ -22,6 +22,10 @@ All models were evaluated on the same test set (3,080 samples).
 | ELECTRA-small | 72.08% | 70.58% | 72.08% | 67.69% |
 | DeBERTa-v3-small | 72.37% | 73.06% | 72.37% | 70.00% |
 
+## Accuracy Comparison
+
+![Test Accuracy Comparison](accuracy_comparison.png)
+
 ### Evaluation Notes
 
 - All models use the same held-out test set.
