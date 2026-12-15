@@ -14,6 +14,7 @@ All models were evaluated on the same test set (3,080 samples).
 | DistilBERT | 91.79% | 92.20% | 91.79% | 91.79% |
 | BERT-base | 85.81% | 84.86% | 85.81% | 84.46% |
 | RoBERTa-base | 91.59% | 92.00% | 91.59% | 91.54% |
+| ALBERT-base-v2 | 81.17% | 82.57% | 81.17% | 80.35% |
 
 ### Evaluation Notes
 
@@ -21,5 +22,5 @@ All models were evaluated on the same test set (3,080 samples).
 - Precision, Recall, and F1-score use weighted averaging.
 - DistilBERT currently achieves the highest test performance.
 - RoBERTa-base achieves competitive performance, close to DistilBERT.
-- BERT-base achieved lower test performance than DistilBERT and RoBERTa-base in this experiment.
+- ALBERT-base-v2 has fewer parameters, but achieved lower test performance in this experiment.
 - Additional transformer models will be evaluated using the same data split and evaluation procedure.
