@@ -31,6 +31,5 @@ All models were evaluated on the same test set (3,080 samples).
 - ALBERT-base-v2 has fewer parameters, but achieved lower test performance in this experiment.
 - ELECTRA-small was evaluated using an adjusted training configuration of 5 epochs and a learning rate of 5e-5.
 - ELECTRA-small achieved lower test performance than the other evaluated transformer models.
-- Additional transformer models will be evaluated using the same data split and evaluation procedure.
-- - DeBERTa-v3-small was trained using FP32 precision after resolving a mixed-precision issue.
+- DeBERTa-v3-small was trained using FP32 precision after resolving a mixed-precision issue.
 - DeBERTa-v3-small achieved 72.37% test accuracy and 70.00% weighted F1-score.
