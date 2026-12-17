@@ -1,113 +1,54 @@
-# IntelliIntent: A Transformer-Based Intent Classification System
+# IntelliIntent
 
-## Project Overview
+We classify English banking questions into 77 intents. For example, “How do I change my PIN?” maps to `change_pin`. We compared six transformers with a TF-IDF and logistic regression baseline on [Banking77](https://huggingface.co/datasets/PolyAI/banking77).
 
-IntelliIntent is an NLP-based intent classification system that identifies the intent behind user messages using traditional machine learning and transformer-based models.
+## Run locally
 
-The project uses the **Banking77 dataset**, which contains customer service queries across 77 banking-related intent categories.
+Use Python 3.12 on an x86-64 machine. From the project folder in PowerShell, run
 
-Our goal is to compare traditional machine learning with modern transformer architectures and identify the most effective model for intent classification.
-
-## Dataset
-
-- **Dataset:** Banking77
-- **Source:** [Hugging Face – PolyAI/Banking77](https://huggingface.co/datasets/PolyAI/banking77)
-- **Total samples:** 13,083
-- **Training samples:** 10,003
-- **Test samples:** 3,080
-- **Number of intent classes:** 77
-
-## Models
-
-We evaluate a baseline model and six transformer architectures:
-
-1. TF-IDF + Logistic Regression (Baseline)
-2. DistilBERT
-3. BERT-base
-4. RoBERTa-base
-5. ALBERT-base-v2
-6. ELECTRA-small
-7. DeBERTa-v3-small
-
-## Repository Structure
-
-```text
-IntelliIntent-Intent-Classification/
-│
-├── data/
-├── notebooks/
-├── models/
-├── results/
-├── docs/
-├── api/
-├── frontend/
-└── README.md
+```powershell
+python -m venv .venv
+.venv/Scripts/python -m pip install -r requirements.txt
+.venv/Scripts/python -m uvicorn api.app:app --host 127.0.0.1 --port 8777
 ```
 
-## Model Comparison
+Open [the demo](http://127.0.0.1:8777/) and type a question. The result updates as you type. Use the dropdown to compare predictions.
 
-All models were evaluated on the same held-out test set of 3,080 samples.
+For the API, open [Swagger](http://127.0.0.1:8777/docs) and try `POST /predict` with `{"text":"How do I change my PIN?","model":"roberta_int8"}`. The response includes the model, intent and confidence. Omit `model` for the default. [GET /health](http://127.0.0.1:8777/health) lists the models loaded at startup. Empty messages, text over 1,000 characters and unknown models return 422.
 
-| Model | Accuracy | Precision | Recall | F1-score |
-|---|---:|---:|---:|---:|
-| TF-IDF + Logistic Regression | 85.29% | 86.53% | 85.29% | 85.18% |
-| DistilBERT | 91.79% | 92.20% | 91.79% | 91.79% |
-| BERT-base | 85.81% | 84.86% | 85.81% | 84.46% |
-| RoBERTa-base | 91.59% | 92.00% | 91.59% | 91.54% |
-| ALBERT-base-v2 | 81.17% | 82.57% | 81.17% | 80.35% |
-| ELECTRA-small | 72.08% | 70.58% | 72.08% | 67.69% |
-| DeBERTa-v3-small | 72.37% | 73.06% | 72.37% | 70.00% |
+The [included models](models/README.md) work without training. To repeat the experiments, start JupyterLab with `.venv/Scripts/python -m jupyterlab` and follow the [notebook order](notebooks/README.md).
 
-**Best-performing model:** DistilBERT, with 91.79% test accuracy.
+## Results
 
-### Accuracy Comparison
+We chose **RoBERTa** by validation F1. It beat the baseline by 2.95 percentage points on test accuracy. The baseline uses just 11 MiB, which makes it useful on smaller machines.
 
-![Test Accuracy Comparison](results/accuracy_comparison.png)
+| Model | Val F1 | Accuracy | Precision | Recall | F1 | MiB | ms/text | Fit s |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| RoBERTa | 90.77 | 91.40 | 92.01 | 91.40 | 91.34 | 475.73 | 2.473 | 175.5 |
+| TF-IDF + Logistic Regression | 88.16 | 88.44 | 89.10 | 88.44 | 88.47 | 10.95 | 0.018 | 22.0 |
+| BERT | 84.74 | 84.61 | 85.67 | 84.61 | 83.31 | 417.89 | 2.593 | 169.3 |
+| DeBERTa | 83.87 | 81.53 | 81.36 | 81.53 | 79.86 | 541.52 | 1.930 | 188.4 |
+| DistilBERT | 83.43 | 82.76 | 82.99 | 82.76 | 81.81 | 255.65 | 1.327 | 91.3 |
+| ALBERT | 81.32 | 79.97 | 79.00 | 79.97 | 78.41 | 44.80 | 2.931 | 133.5 |
+| ELECTRA | 26.76 | 32.60 | 39.72 | 32.60 | 26.58 | 51.78 | 0.522 | 105.5 |
 
-For detailed results, see the [`results/`](results/) folder.
+Scores are percentages. Precision, recall and F1 are weighted by class support. The timing includes preprocessing. We ran the baseline on CPU and the transformers on a GTX 1660 Ti in batches of 32.
 
-## Repository Contents
+![Test accuracy, size and time per question](results/local/comparison.png)
 
-- `data/`: Dataset information and data preparation documentation.
-- `notebooks/`: Shared data notebook and individual model training notebooks.
-- `models/`: Model checkpoint information and download links.
-- [`results/`](results/README.md): Detailed evaluation results, model comparison table, and accuracy visualization.
-- `docs/`: Project documentation.
-- `api/`: API documentation and planned deployment.
-- `frontend/`: Frontend documentation.
+## Quantization
 
-## Technologies Used
+On CPU, [INT8 RoBERTa](results/local/roberta_quantization.csv) cut the median response time from 34.88 to 18.99 ms. Its weights shrank from 475.73 to 119.80 MiB. Test accuracy dropped from 91.40% to 90.23%.
 
-- Python
-- PyTorch
-- Hugging Face Transformers
-- Hugging Face Datasets
-- Scikit-learn
-- Pandas and NumPy
-- Matplotlib and Seaborn
-- Google Colab
+## Where the models struggled
 
-## Evaluation Metrics
+RoBERTa classified 9 of 40 virtual card failures as requests for a disposable card. In “My disposable virtual card is broken”, the customer already has the card. The word “broken” changes the intent.
 
-The models are evaluated using:
+The [LIME examples](results/local/lime.png) show what influenced DistilBERT. In “When will I get my card?”, *when* pushed it toward a delivery estimate. The dataset labels the question as tracking a card’s arrival.
 
-- Accuracy
-- Weighted Precision
-- Weighted Recall
-- Weighted F1-score
-- Confusion Matrix
+[Experiment notes](docs/README.md) · [Confusion matrices and errors](results/local/)
 
-## How to Run
-
-1. Clone this repository.
-2. Open the notebooks using Google Colab or Jupyter Notebook.
-3. Install the required dependencies.
-4. Run the shared data and baseline notebook.
-5. Run each model notebook to reproduce its training and evaluation.
-
-## Team Contributions
-
-The project was developed collaboratively by the following five team members:
+## Team
 
 | Team Member | Student ID | Contribution |
 |---|---|---|
@@ -116,8 +57,3 @@ The project was developed collaboratively by the following five team members:
 | مصطفى محمد عبدالحميد | 931240361 | TF-IDF + Logistic Regression baseline implementation and ALBERT fine-tuning |
 | مهند وائل عبدالحميد | 931260157 | RoBERTa implementation, fine-tuning, and evaluation |
 | يوسف أحمد عبدالفتاح | 931260067 | ELECTRA and DeBERTa implementation, fine-tuning, and evaluation |
-
-All team members contributed to result analysis, project discussions, and final project integration.
-## Project Goal
-
-The main objective is to investigate how different machine learning and transformer architectures perform on banking intent classification and compare their effectiveness using consistent evaluation metrics.
