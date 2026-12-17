@@ -16,7 +16,9 @@ Open [the demo](http://127.0.0.1:8777/) and type a question. The result updates 
 
 For the API, open [Swagger](http://127.0.0.1:8777/docs) and try `POST /predict` with `{"text":"How do I change my PIN?","model":"roberta_int8"}`. The response includes the model, intent and confidence. Omit `model` for the default. [GET /health](http://127.0.0.1:8777/health) lists the models loaded at startup. Empty messages, text over 1,000 characters and unknown models return 422.
 
-The [included models](models/README.md) work without training. To repeat the experiments, start JupyterLab with `.venv/Scripts/python -m jupyterlab` and follow the [notebook order](notebooks/README.md).
+The [four included models](models/README.md) work without training. For all ten choices, download the six [trained model ZIPs](https://github.com/momenayman-tech/IntelliIntent-Intent-Classification/releases/tag/banking77-v1), extract each one in the project root and restart the server. RoBERTa will be the default.
+
+To repeat the experiments, start JupyterLab with `.venv/Scripts/python -m jupyterlab` and follow the [notebook order](notebooks/README.md).
 
 ## Results
 
