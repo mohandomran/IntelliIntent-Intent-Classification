@@ -62,7 +62,7 @@ output{font-size:26px;font-variant-numeric:tabular-nums;color:#bbef87}
 </main>
 <script>
 const el=id=>document.getElementById(id), field=el('query'), chooser=el('model')
-const names={distilbert:'DistilBERT',int8:'DistilBERT · INT8',baseline:'TF-IDF + Logistic',baseline_int8:'TF-IDF · INT8',bert:'BERT',roberta:'RoBERTa',roberta_int8:'RoBERTa · INT8',albert:'ALBERT',deberta:'DeBERTa',electra:'ELECTRA'}
+const names={distilbert:'DistilBERT',int8:'DistilBERT · INT8',baseline:'TF-IDF + Logistic',baseline_int8:'TF-IDF · INT8',bert:'BERT',roberta:'RoBERTa',roberta_int8:'RoBERTa · INT8',albert:'ALBERT',electra:'ELECTRA'}
 let timer, controller, version=0
 function show(state,label,percent,note='77 possible banking intents'){
   el('status').textContent=state

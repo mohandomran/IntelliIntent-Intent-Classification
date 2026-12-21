@@ -19,7 +19,7 @@ from transformers import AutoConfig, AutoModelForSequenceClassification, AutoTok
 
 ROOT = Path(__file__).resolve().parents[1]
 MODELS = ROOT / "models"
-NAMES = ("distilbert", "int8", "baseline", "baseline_int8", "roberta_int8", "bert", "roberta", "albert", "electra", "deberta")
+NAMES = ("distilbert", "int8", "baseline", "baseline_int8", "roberta_int8", "bert", "roberta", "albert", "electra")
 lock = Lock()
 
 

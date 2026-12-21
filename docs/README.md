@@ -1,6 +1,6 @@
 # Experiment notes
 
-We used the [same split](../data/README.md) for all seven models. The baseline uses 20,000 unigram and bigram features. We tried C = 1 and C = 4. Validation F1 rose from 85.58% to 88.16%, so we kept C = 4.
+We used the [same split](../data/README.md) for the five transformers and the baseline. The baseline uses 20,000 unigram and bigram features. We tried C = 1 and C = 4. Validation F1 rose from 85.58% to 88.16%, so we kept C = 4.
 
 For each transformer we used seed 42, three epochs, batches of 16 and up to 64 tokens. We fine-tuned all layers in FP32 with AdamW, a starting learning rate of 0.00002 and weight decay of 0.01. We saved the checkpoint with the highest validation F1 and used it for the final test.
 
