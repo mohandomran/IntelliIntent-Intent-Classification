@@ -53,7 +53,7 @@ The [LIME examples](results/local/lime.png) show what influenced DistilBERT. In 
 | Team Member | Student ID | Contribution |
 |---|---|---|
 | مؤمن أيمن محمد | 931240381 | Model 1 – DistilBERT implementation, fine-tuning, evaluation, project documentation, and README organization |
-| مهند وائل عبدالحميد | 931260157 | Model 2 – RoBERTa implementation, fine-tuning, and evaluation |
-| يوسف عمرو سيد حسين | 931260029 | Model 3 – BERT implementation, fine-tuning, and evaluation |
-| مصطفى محمد عبدالحميد | 931240361 | Model 4 – TF-IDF + Logistic Regression baseline implementation and ALBERT fine-tuning |
-| يوسف أحمد عبدالفتاح | 931260067 | Model 5 – ELECTRA implementation, fine-tuning, and evaluation |
+| مهند وائل عبدالحميد | 931260157 | Model 2 – BERT implementation, fine-tuning, and evaluation |
+| يوسف عمرو سيد حسين | 931260029 | Model 5 – ELECTRA implementation, fine-tuning, and evaluation |
+| مصطفى محمد عبدالحميد | 931240361 | Model 4 – ALBERT fine-tuning and TF-IDF + Logistic Regression baseline implementation |
+| يوسف أحمد عبدالفتاح | 931260067 | Model 3 – RoBERTa implementation, fine-tuning, and evaluation |
