@@ -7,3 +7,4 @@ The two unchanged Parquet files are named train.parquet and test.parquet here. T
 Preprocessing collapses whitespace without removing stopwords. The baseline learns its 20,000 unigram and bigram features from training data only. Each transformer uses its own tokenizer, a 64-token limit and batch padding. Longer inputs can lose information at the end.
 
 The classifier always chooses an in-domain intent. It cannot establish whether a transaction actually occurred. Only use anonymized sample text for demonstrations.
+cm
