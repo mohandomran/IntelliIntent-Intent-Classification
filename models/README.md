@@ -11,6 +11,6 @@ Download any of the [six FP32 checkpoints](https://github.com/momenayman-tech/In
 | 03 | roberta |
 | 04 | albert |
 | 05 | electra |
-| 06 | deberta |
+
 
 The full package defaults to RoBERTa. Set `INTENT_MODEL` before startup to choose another installed model. Only load trusted checkpoint files.
