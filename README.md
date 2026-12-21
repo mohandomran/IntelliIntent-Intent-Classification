@@ -50,10 +50,10 @@ The [LIME examples](results/local/lime.png) show what influenced DistilBERT. In 
 [Experiment notes](docs/README.md) · [Confusion matrices and errors](results/local/)
 ## Team
 
-| Team Member | Student ID | Contribution |
+| Team Member | Model | Responsibilities |
 |---|---|---|
-| مؤمن أيمن محمد | 931240381 | Model 1 – DistilBERT implementation, fine-tuning, evaluation, project documentation, and README organization |
-| مهند وائل عبدالحميد | 931260157 | Model 2 – BERT implementation, fine-tuning, and evaluation |
-| يوسف عمرو سيد حسين | 931260029 | Model 5 – ELECTRA implementation, fine-tuning, and evaluation |
-| مصطفى محمد عبدالحميد | 931240361 | Model 4 – ALBERT fine-tuning and TF-IDF + Logistic Regression baseline implementation |
-| يوسف أحمد عبدالفتاح | 931260067 | Model 3 – RoBERTa implementation, fine-tuning, and evaluation |
+| Momen | Model 1 – DistilBERT | Quantization + LIME, Frontend |
+| Mohand | Model 2 – BERT | Data Exploration, Baseline |
+| Youssef Ahmed | Model 3 – RoBERTa | RoBERTa Quantization |
+| Mostafa | Model 4 – ALBERT | Baseline Quantization, FastAPI Backend |
+| Zinger | Model 5 – ELECTRA | Model Comparison, Documentation & README |
