@@ -48,13 +48,10 @@ RoBERTa classified 9 of 40 virtual card failures as requests for a disposable ca
 The [LIME examples](results/local/lime.png) show what influenced DistilBERT. In “When will I get my card?”, *when* pushed it toward a delivery estimate. The dataset labels the question as tracking a card’s arrival.
 
 [Experiment notes](docs/README.md) · [Confusion matrices and errors](results/local/)
-
-## Team
-
-| Team Member | Student ID | Contribution |
-|---|---|---|
-| مؤمن أيمن محمد | 931240381 | DistilBERT implementation, fine-tuning, evaluation, project documentation, and README organization |
-| يوسف عمرو سيد حسين | 931260029 | BERT implementation, fine-tuning, and evaluation |
-| مصطفى محمد عبدالحميد | 931240361 | TF-IDF + Logistic Regression baseline implementation and ALBERT fine-tuning |
-| مهند وائل عبدالحميد | 931260157 | RoBERTa implementation, fine-tuning, and evaluation |
-| يوسف أحمد عبدالفتاح | 931260067 | ELECTRA and DeBERTa implementation, fine-tuning, and evaluation |
+Team Members & Model Assignments
+Team Member	Student ID	Model No.	Contribution
+مؤمن أيمن محمد (Momen)	931240381	Model 1 – DistilBERT	DistilBERT implementation, fine-tuning, evaluation, project documentation, and README organization
+مهند وائل عبدالحميد (Mohand)	931260157	Model 2 – RoBERTa	RoBERTa implementation, fine-tuning, and evaluation
+يوسف عمرو سيد حسين (Youssef)	931260029	Model 3 – BERT	BERT implementation, fine-tuning, and evaluation
+مصطفى محمد عبدالحميد (Mostafa)	931240361	Model 4 – TF-IDF + Logistic Regression & ALBERT	TF-IDF + Logistic Regression baseline implementation and ALBERT fine-tuning
+يوسف أحمد عبدالفتاح (Zinger)	931260067	Model 5 – ELECTRA	ELECTRA implementation, fine-tuning, and evaluation
