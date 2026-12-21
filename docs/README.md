@@ -9,3 +9,4 @@ ELECTRA had the lowest validation F1 at 26.76%. On the test set it confused ever
 For the CPU benchmarks we warmed up each model with five requests, then timed 100 individual messages. Accuracy uses all 3,080 test questions. [RoBERTa](../results/local/roberta_quantization.csv), [DistilBERT](../results/local/quantization.csv) and [the baseline](../results/local/baseline_quantization.csv) each have a before and after comparison.
 
 The classifier always picks one of the 77 intents. An unrelated message can still get a confident prediction.
+ةةةة
