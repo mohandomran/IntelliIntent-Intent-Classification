@@ -144,6 +144,6 @@ def predict(query: Query) -> Result:
     name = app.state.default if query.model is None else query.model
     if name not in app.state.models:
         raise HTTPException(422, f"Choose one of: {', '.join(app.state.models)}")
-    with lock:m
+    with lock:
         label, confidence = app.state.models[name](" ".join(query.text.split()))
     return Result(model=name, label=label, confidence=confidence)
