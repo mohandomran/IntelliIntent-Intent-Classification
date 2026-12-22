@@ -147,3 +147,4 @@ def predict(query: Query) -> Result:
     with lock:
         label, confidence = app.state.models[name](" ".join(query.text.split()))
     return Result(model=name, label=label, confidence=confidence)
+  m
